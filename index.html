@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>迪士尼猫乐园--流浪猫救助与领养平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#FFB400',
+            neutral: '#F5F7FA',
+            dark: '#333333',
+            light: '#FFFFFF'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .card-hover {
+        @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <nav class="bg-white/90 backdrop-blur-sm shadow-sm py-3 px-4 md:px-8">
+      <div class="container mx-auto flex items-center justify-between">
+        <div class="flex items-center">
+          <a href="index.html" class="flex items-center">
+            <img src="images/logo.jpg"  alt="萌宠俱乐部Logo" class="w-10 h-10 rounded-full">
+            <span class="ml-2 text-xl font-bold text-primary">迪士尼猫乐园</span>
+          </a>
+        </div>
+        
+        <!-- 桌面导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-primary font-medium hover:text-primary/80 transition-colors">首页</a>
+          <a href="about.html" class="text-dark font-medium hover:text-primary transition-colors">关于我们</a>
+          <div class="relative group">
+            <a href="#" class="text-dark font-medium hover:text-primary transition-colors flex items-center">
+              服务 <i class="fa fa-angle-down ml-1"></i>
+            </a>
+            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="py-1" role="menu" aria-orientation="vertical">
+                <a href="rescue.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary" role="menuitem">流浪猫救助</a>
+                <a href="shelter.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary" role="menuitem">猫咪收留</a>
+                <a href="adopt.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary" role="menuitem">猫咪领养</a>
+              </div>
+            </div>
+          </div>
+          <a href="education.html" class="text-dark font-medium hover:text-primary transition-colors">科普教育</a>
+          <a href="community.html" class="text-dark font-medium hover:text-primary transition-colors">互动社区</a>
+          <a href="contact.html" class="text-dark font-medium hover:text-primary transition-colors">联系我们</a>
+          <a href="emergency.html" class="bg-secondary hover:bg-secondary/90 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-md hover:shadow-lg">紧急救助</a>
+        </div>
+        
+        <!-- 移动端菜单按钮 -->
+        <div class="md:hidden">
+          <button id="menu-toggle" class="text-dark hover:text-primary">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+      <div class="px-4 py-3 space-y-2">
+        <a href="index.html" class="block py-2 text-primary font-medium">首页</a>
+        <a href="about.html" class="block py-2 text-dark hover:text-primary">关于我们</a>
+        <div class="border-t border-gray-100 my-1"></div>
+        <a href="rescue.html" class="block py-2 text-dark hover:text-primary">流浪猫救助</a>
+        <a href="shelter.html" class="block py-2 text-dark hover:text-primary">猫咪收留</a>
+        <a href="adopt.html" class="block py-2 text-dark hover:text-primary">猫咪领养</a>
+        <div class="border-t border-gray-100 my-1"></div>
+        <a href="education.html" class="block py-2 text-dark hover:text-primary">科普教育</a>
+        <a href="community.html" class="block py-2 text-dark hover:text-primary">互动社区</a>
+        <a href="contact.html" class="block py-2 text-dark hover:text-primary">联系我们</a>
+        <a href="emergency.html" class="block py-2 bg-secondary text-white rounded-lg text-center font-medium">紧急救助</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section class="pt-24 md:pt-0">
+    <div class="relative h-[70vh] md:h-[80vh] overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/40 z-10"></div>
+      <img src="https://pic.nximg.cn/file/20220419/33458386_182446149121_2.jpg" alt="流浪猫救助" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="relative z-20 h-full flex flex-col justify-center items-center px-4 text-white text-center">
+        <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight text-shadow-lg mb-4">
+          用爱守护每一个流浪的毛孩子
+        </h1>
+        <p class="text-[clamp(1rem,2vw,1.25rem)] max-w-3xl mb-8 text-shadow">
+          我们致力于为流浪猫提供救助、收留和领养服务，让每一只猫咪都能找到温暖的家
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="adopt.html" class="bg-white text-primary hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-custom">
+            我要领养
+          </a>
+          <a href="donate.html" class="bg-secondary hover:bg-secondary/90 text-white px-8 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-custom">
+            爱心捐赠
+          </a>
+        </div>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-gray-50 to-transparent z-10"></div>
+    </div>
+  </section>
+
+  <!-- 统计数据 -->
+  <section class="py-12 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="p-6 bg-neutral rounded-xl shadow-sm">
+          <div class="text-4xl font-bold text-primary mb-2 counter" data-target="520">0</div>
+          <div class="text-gray-600">成功救助</div>
+        </div>
+        <div class="p-6 bg-neutral rounded-xl shadow-sm">
+          <div class="text-4xl font-bold text-primary mb-2 counter" data-target="380">0</div>
+          <div class="text-gray-600">幸福领养</div>
+        </div>
+        <div class="p-6 bg-neutral rounded-xl shadow-sm">
+          <div class="text-4xl font-bold text-primary mb-2 counter" data-target="12">0</div>
+          <div class="text-gray-600">合作机构</div>
+        </div>
+        <div class="p-6 bg-neutral rounded-xl shadow-sm">
+          <div class="text-4xl font-bold text-primary mb-2 counter" data-target="5600">0</div>
+          <div class="text-gray-600">爱心捐赠(元)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 我们的服务 -->
+  <section class="py-16 bg-neutral">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">我们的服务</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">为流浪猫提供全方位的关爱和帮助，从救助、收留到领养，每一个环节我们都用心呵护</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="images/奶牛猫.jpg" alt="流浪猫救助" class="w-full h-56 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-dark mb-3">流浪猫救助</h3>
+            <p class="text-gray-600 mb-4">提供专业的流浪猫救助指导和紧急救助服务，帮助受伤、生病的流浪猫恢复健康</p>
+            <a href="rescue.html" class="inline-flex items-center text-primary font-medium hover:text-primary/80">
+              了解更多 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="images/小美.jpg" alt="猫咪收留" class="w-full h-56 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-dark mb-3">猫咪收留</h3>
+            <p class="text-gray-600 mb-4">为流浪猫提供临时的庇护所，提供食物、医疗和照顾，等待它们找到永久的家</p>
+            <a href="shelter.html" class="inline-flex items-center text-primary font-medium hover:text-primary/80">
+              了解更多 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="images/小金.jpg" alt="猫咪领养" class="w-full h-56 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-dark mb-3">猫咪领养</h3>
+            <p class="text-gray-600 mb-4">为流浪猫寻找爱心家庭，提供领养咨询和指导，确保每只猫咪都能找到合适的主人</p>
+            <a href="adopt.html" class="inline-flex items-center text-primary font-medium hover:text-primary/80">
+              了解更多 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 领养流程 -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">领养流程</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">我们致力于为每一只流浪猫找到最合适的家，领养流程简单透明，让您轻松成为猫咪的新主人</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-neutral rounded-xl p-6 text-center relative">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa fa-search text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-dark mb-3">浏览猫咪</h3>
+          <p class="text-gray-600">浏览我们的猫咪列表，选择您心仪的猫咪，了解它们的性格和背景</p>
+          <div class="hidden md:block absolute top-1/2 right-0 transform translate-x-1/2 translate-y-[-50%] text-primary">
+            <i class="fa fa-long-arrow-right text-2xl"></i>
+          </div>
+        </div>
+        
+        <div class="bg-neutral rounded-xl p-6 text-center relative">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa fa-file-text-o text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-dark mb-3">提交申请</h3>
+          <p class="text-gray-600">填写领养申请表，提供您的基本信息和家庭环境，我们会尽快审核</p>
+          <div class="hidden md:block absolute top-1/2 right-0 transform translate-x-1/2 translate-y-[-50%] text-primary">
+            <i class="fa fa-long-arrow-right text-2xl"></i>
+          </div>
+        </div>
+        
+        <div class="bg-neutral rounded-xl p-6 text-center relative">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa fa-home text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-dark mb-3">家访评估</h3>
+          <p class="text-gray-600">我们会安排家访，了解您的居住环境是否适合猫咪生活，确保猫咪的幸福</p>
+          <div class="hidden md:block absolute top-1/2 right-0 transform translate-x-1/2 translate-y-[-50%] text-primary">
+            <i class="fa fa-long-arrow-right text-2xl"></i>
+          </div>
+        </div>
+        
+        <div class="bg-neutral rounded-xl p-6 text-center">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa fa-heart text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-dark mb-3">迎接新家</h3>
+          <p class="text-gray-600">申请通过后，您可以正式迎接猫咪回家，开始幸福的新生活</p>
+        </div>
+      </div>
+      
+      <div class="mt-12 text-center">
+        <a href="adopt.html" class="inline-block bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-semibold shadow-md hover:shadow-lg transition-custom">
+          我要领养 <i class="fa fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 待领养猫咪 -->
+  <section class="py-16 bg-neutral">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">待领养猫咪</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">每一只猫咪都有自己的故事，等待有缘人来开启它们的新篇章</p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 猫咪卡片 1 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <div class="relative">
+            <img src="images/cat3.jpg" alt="待领养猫咪-泡芙" class="w-full h-64 object-cover">
+            <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-medium px-3 py-1 rounded-full">
+              可领养
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-xl font-semibold text-dark">泡芙</h3>
+              <span class="bg-primary/10 text-primary text-sm font-medium px-3 py-1 rounded-full">
+                1岁
+              </span>
+            </div>
+            <p class="text-gray-600 mb-4">泡芙是一只非常温顺的猫咪，喜欢安静的环境，适合有耐心的主人。</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">已绝育</span>
+              <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">已疫苗</span>
+              <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">温顺</span>
+            </div>
+            <a href="cat_detail.html?id=1" class="inline-block w-full text-center bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+              了解详情
+            </a>
+          </div>
+        </div>
+        
+        <!-- 猫咪卡片 2 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <div class="relative">
+            <img src="images/cat7.jpg" alt="待领养猫咪-芝麻糊" class="w-full h-64 object-cover">
+            <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-medium px-3 py-1 rounded-full">
+              可领养
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-xl font-semibold text-dark">芝麻糊</h3>
+              <span class="bg-primary/10 text-primary text-sm font-medium px-3 py-1 rounded-full">
+                2岁
+              </span>
+            </div>
+            <p class="text-gray-600 mb-4">芝麻糊是一只活泼好动的猫咪，喜欢玩耍，对新环境适应能力强。</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">已绝育</span>
+              <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">已疫苗</span>
+              <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">活泼</span>
+            </div>
+            <a href="cat_detail.html?id=2" class="inline-block w-full text-center bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+              了解详情
+            </a>
+          </div>
+        </div>
+        
+        <!-- 猫咪卡片 3 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <div class="relative">
+            <img src="images/cat4 (2).jpg" alt="待领养猫咪-蛋挞" class="w-full h-64 object-cover">
+            <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-medium px-3 py-1 rounded-full">
+              可领养
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-xl font-semibold text-dark">蛋挞</h3>
+              <span class="bg-primary/10 text-primary text-sm font-medium px-3 py-1 rounded-full">
+                8个月
+              </span>
+            </div>
+            <p class="text-gray-600 mb-4">蛋挞是一只非常粘人的猫咪，喜欢和人互动，会给您带来很多欢乐。</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">已绝育</span>
+              <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">已疫苗</span>
+              <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">粘人</span>
+            </div>
+            <a href="cat_detail.html?id=3" class="inline-block w-full text-center bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+              了解详情
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-12 text-center">
+        <a href="adopt_list.html" class="inline-block bg-white border border-primary text-primary hover:bg-primary/5 px-8 py-3 rounded-lg font-semibold shadow-sm hover:shadow-md transition-custom">
+          查看更多猫咪 <i class="fa fa-angle-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成功故事 -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">成功故事</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">每一个成功的领养案例都是一段温暖的故事，见证了流浪猫从孤独到幸福的转变</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- 故事卡片 1 -->
+        <div class="bg-neutral rounded-xl overflow-hidden shadow-md flex flex-col md:flex-row">
+          <div class="md:w-1/3">
+            <img src="images/奶牛猫.jpg" alt="成功故事-有米的新家" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6 md:w-2/3">
+            <h3 class="text-xl font-semibold text-dark mb-2">有米的新家</h3>
+            <p class="text-gray-500 text-sm mb-3">领养时间：2023年5月</p>
+            <p class="text-gray-600 mb-4">有米是一只被救助的流浪猫，刚被发现时非常胆小怕人。经过一段时间的照顾和训练，有米逐渐变得开朗起来。现在，有米已经在新家庭中生活了半年多，和主人相处得非常融洽，成为了家里不可或缺的一员。</p>
+            <a href="story_detail.html?id=1" class="inline-flex items-center text-primary font-medium hover:text-primary/80">
+              阅读全文 <i class="fa fa-angle-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 故事卡片 2 -->
+        <div class="bg-neutral rounded-xl overflow-hidden shadow-md flex flex-col md:flex-row">
+          <div class="md:w-1/3">
+            <img src="images/小美.jpg" alt="成功故事-妮妮的幸福生活" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6 md:w-2/3">
+            <h3 class="text-xl font-semibold text-dark mb-2">妮妮的幸福生活</h3>
+            <p class="text-gray-500 text-sm mb-3">领养时间：2023年7月</p>
+            <p class="text-gray-600 mb-4">妮妮是一只被遗弃的猫咪，身体状况很差。经过我们的治疗和照顾，妮妮恢复了健康。领养家庭非常有爱心，为妮妮提供了一个温暖的家。现在的妮妮活泼开朗，喜欢和主人一起玩耍，过上了幸福的生活。</p>
+            <a href="story_detail.html?id=2" class="inline-flex items-center text-primary font-medium hover:text-primary/80">
+              阅读全文 <i class="fa fa-angle-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-12 text-center">
+        <a href="success_stories.html" class="inline-block bg-white border border-primary text-primary hover:bg-primary/5 px-8 py-3 rounded-lg font-semibold shadow-sm hover:shadow-md transition-custom">
+          查看更多故事 <i class="fa fa-angle-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+<!-- 新闻动态 -->
+<section class="py-16 bg-neutral">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">新闻动态</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">了解我们的最新活动和进展，关注流浪猫救助事业的每一步</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- 新闻卡片 1 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="images/流浪猫1.jpg" alt="新闻-关爱流浪猫活动" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center text-gray-500 text-sm mb-3">
+              <i class="fa fa-calendar-o mr-2"></i>
+              <span>2023年10月15日</span>
+            </div>
+            <h3 class="text-xl font-semibold text-dark mb-3">迪士尼猫乐园举办大型流浪猫关爱活动</h3>
+            <p class="text-gray-600 mb-4">10月15日，迪士尼猫乐园在城市广场举办了大型流浪猫关爱活动，吸引了超过200名爱心人士参与...</p>
+            <a href="news_detail.html?id=1" class="inline-flex items-center text-primary font-medium hover:text-primary/80">
+              阅读全文 <i class="fa fa-angle-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 新闻卡片 2 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="images/流浪猫2.jpg" alt="新闻-疫苗接种" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center text-gray-500 text-sm mb-3">
+              <i class="fa fa-calendar-o mr-2"></i>
+              <span>2023年9月28日</span>
+            </div>
+            <h3 class="text-xl font-semibold text-dark mb-3">免费疫苗接种，守护猫咪健康</h3>
+            <p class="text-gray-600 mb-4">为了提高流浪猫的健康水平，迪士尼猫乐园联合多家宠物医院，为流浪猫提供免费的疫苗接种服务...</p>
+            <a href="news_detail.html?id=2" class="inline-flex items-center text-primary font-medium hover:text-primary/80">
+              阅读全文 <i class="fa fa-angle-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 新闻卡片 3 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="images/流浪猫3.jpg" alt="新闻-领养活动" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center text-gray-500 text-sm mb-3">
+              <i class="fa fa-calendar-o mr-2"></i>
+              <span>2023年8月10日</span>
+            </div>
+            <h3 class="text-xl font-semibold text-dark mb-3">周末领养日，多只猫咪找到新家</h3>
+            <p class="text-gray-600 mb-4">在上周六的领养日活动中，迪士尼猫乐园成功为15只流浪猫找到了新家，这些猫咪将开始它们的幸福生活...</p>
+            <a href="news_detail.html?id=3" class="inline-flex items-center text-primary font-medium hover:text-primary/80">
+              阅读全文 <i class="fa fa-angle-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-12 text-center">
+        <a href="news_list.html" class="inline-block bg-white border border-primary text-primary hover:bg-primary/5 px-8 py-3 rounded-lg font-semibold shadow-sm hover:shadow-md transition-custom">
+          查看更多新闻 <i class="fa fa-angle-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+</section>
+
+  <!-- 捐赠支持 -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-6">您的支持，是它们生存的希望</h2>
+          <p class="text-white/80 mb-6">每一笔捐款都将用于流浪猫的救助、医疗和生活开销。您的爱心将帮助更多的流浪猫获得新生。</p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+              <span>100%的捐款将用于流浪猫救助事业</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+              <span>定期公开资金使用情况，保证透明度</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+              <span>提供捐赠收据，可用于税收减免</span>
+            </li>
+          </ul>
+          <div class="flex flex-wrap gap-4">
+            <a href="donate.html" class="bg-secondary hover:bg-secondary/90 text-white px-8 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-custom">
+              立即捐赠
+            </a>
+            <a href="volunteer.html" class="bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-custom">
+              成为志愿者
+            </a>
+          </div>
+        </div>
+        <div class="relative">
+          <img src="images/cat8.jpg" alt="捐赠支持" class="w-full h-auto rounded-xl shadow-2xl">
+          <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg hidden md:block">
+            <div class="flex items-center">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                <i class="fa fa-heart text-primary text-xl"></i>
+              </div>
+              <div>
+                <div class="text-dark font-semibold">2,586+</div>
+                <div class="text-gray-500 text-sm">爱心人士已加入</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section class="py-16 bg-neutral">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">常见问题</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">了解关于流浪猫救助和领养的常见问题，如有其他疑问，请随时联系我们</p>
+      </div>
+      
+      <div class="max-w-3xl mx-auto">
+        <div class="space-y-4">
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+              <span class="font-semibold text-dark">如何申请领养猫咪？</span>
+              <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 text-gray-600">
+              <p>申请领养猫咪非常简单，您可以在我们的网站上浏览待领养猫咪，选择您喜欢的猫咪后，点击"申请领养"按钮，填写领养申请表并提交。我们的工作人员会在收到申请后的3个工作日内与您联系，进行电话沟通和家访评估（如有必要）。审核通过后，您就可以正式领养猫咪了。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+              <span class="font-semibold text-dark">发现流浪猫应该怎么做？</span>
+              <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 text-gray-600">
+              <p>如果您发现流浪猫，首先要确保自身安全。然后可以观察猫咪的状况，如果猫咪看起来健康且亲人，可以尝试接近它并提供一些食物和水。如果猫咪受伤或生病，或者您想帮助它找到新家，可以联系我们的紧急救助热线，我们的工作人员会提供专业的指导和帮助。您也可以在我们的网站上提交救助申请，我们会尽快处理。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+              <span class="font-semibold text-dark">领养猫咪需要支付费用吗？</span>
+              <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 text-gray-600">
+              <p>我们的领养费用非常低，主要用于支付猫咪的疫苗接种、绝育手术、驱虫和基本医疗检查等费用。领养费用的具体金额会根据猫咪的年龄、健康状况和绝育情况而有所不同，一般在100-300元之间。我们承诺所有的领养费用都将用于流浪猫的救助和照顾，不会用于其他用途。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+              <span class="font-semibold text-dark">如何成为志愿者？</span>
+              <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 text-gray-600">
+              <p>我们非常欢迎热爱动物的人士加入我们的志愿者团队。您可以在我们的网站上填写志愿者申请表，或者直接联系我们的工作人员。我们的志愿者工作包括：帮助照顾收留中心的猫咪、参与流浪猫救助行动、协助举办领养活动、提供运输服务等。我们会根据您的时间和能力安排合适的工作。成为志愿者后，我们会为您提供相关的培训和指导，确保您能够安全、有效地开展工作。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+              <span class="font-semibold text-dark">如何捐赠物资或资金？</span>
+              <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 text-gray-600">
+              <p>您可以通过多种方式支持我们的工作：1. 在线捐赠：在我们的网站上选择"捐赠支持"页面，按照指引进行在线支付；2. 银行转账：我们提供银行账户信息，您可以通过银行转账的方式进行捐赠；3. 物资捐赠：我们接受猫粮、猫砂、猫窝、猫玩具等物资捐赠，请提前联系我们的工作人员，安排捐赠事宜。我们会定期公布捐赠情况和资金使用情况，确保透明度。所有的捐赠都将用于流浪猫的救助和照顾。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我们 -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-6">联系我们</h2>
+          <p class="text-gray-600 mb-8">如果您有任何问题或建议，或者想了解更多关于我们的工作，请随时联系我们。我们期待听到您的声音。</p>
+          
+          <div class="space-y-6 mb-8">
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <i class="fa fa-map-marker text-primary"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-dark mb-1">地址</h3>
+                <p class="text-gray-600">广东省广州市花都区广东培正学院</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <i class="fa fa-phone text-primary"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-dark mb-1">电话</h3>
+                <p class="text-gray-600">20235080905044</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <i class="fa fa-envelope text-primary"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-dark mb-1">邮箱</h3>
+                <p class="text-gray-600">syk040402@qq.com</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <i class="fa fa-clock-o text-primary"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-dark mb-1">工作时间</h3>
+                <p class="text-gray-600">周一至周五: 9:00 - 18:00</p>
+                <p class="text-gray-600">周六至周日: 10:00 - 16:00</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-primary/10 hover:bg-primary/20 text-primary rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-primary/10 hover:bg-primary/20 text-primary rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-primary/10 hover:bg-primary/20 text-primary rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-primary/10 hover:bg-primary/20 text-primary rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="bg-neutral rounded-xl p-8 shadow-md">
+          <h3 class="text-xl font-semibold text-dark mb-6">发送消息</h3>
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="请输入您的姓名" required>
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="请输入您的邮箱" required>
+              </div>
+            </div>
+            
+            <div>
+              <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">主题</label>
+              <input type="text" id="subject" name="subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="请输入消息主题" required>
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-700 mb-1">消息内容</label>
+              <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="请输入您的消息内容" required></textarea>
+            </div>
+            
+            <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-colors shadow-md hover:shadow-lg">
+              发送消息
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center mb-6">
+            <img src="images/logo.jpg" alt="喵星人守护者Logo" class="w-10 h-10 rounded-full">
+            <span class="ml-2 text-xl font-bold">喵星人守护者</span>
+          </div>
+          <p class="text-gray-400 mb-6">我们致力于为流浪猫提供救助、收留和领养服务，让每一只猫咪都能找到温暖的家。</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fa fa-weibo text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fa fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fa fa-youtube-play text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-6">快速链接</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+            <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">关于我们</a></li>
+            <li><a href="rescue.html" class="text-gray-400 hover:text-white transition-colors">流浪猫救助</a></li>
+            <li><a href="shelter.html" class="text-gray-400 hover:text-white transition-colors">猫咪收留</a></li>
+            <li><a href="adopt.html" class="text-gray-400 hover:text-white transition-colors">猫咪领养</a></li>
+            <li><a href="education.html" class="text-gray-400 hover:text-white transition-colors">科普教育</a></li>
+            <li><a href="community.html" class="text-gray-400 hover:text-white transition-colors">互动社区</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-6">服务项目</h4>
+          <ul class="space-y-3">
+            <li><a href="emergency.html" class="text-gray-400 hover:text-white transition-colors">紧急救助</a></li>
+            <li><a href="adopt.html" class="text-gray-400 hover:text-white transition-colors">猫咪领养</a></li>
+            <li><a href="donate.html" class="text-gray-400 hover:text-white transition-colors">爱心捐赠</a></li>
+            <li><a href="volunteer.html" class="text-gray-400 hover:text-white transition-colors">志愿者招募</a></li>
+            <li><a href="shelter.html" class="text-gray-400 hover:text-white transition-colors">收留机构</a></li>
+            <li><a href="education.html" class="text-gray-400 hover:text-white transition-colors">科普知识</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-6">订阅通讯</h4>
+          <p class="text-gray-400 mb-4">订阅我们的通讯，获取最新的流浪猫救助信息和活动通知。</p>
+          <form class="space-y-3">
+            <div>
+              <input type="email" placeholder="您的邮箱地址" class="w-full px-4 py-2 bg-gray-800 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+            <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+              订阅
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+        <p>© 2023 喵星人守护者. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      const backToTop = document.getElementById('back-to-top');
+      
+      if (window.scrollY > 100) {
+        navbar.classList.add('py-2', 'shadow-md');
+        navbar.classList.remove('py-3');
+        backToTop.classList.remove('opacity-0', 'invisible');
+        backToTop.classList.add('opacity-100', 'visible');
+      } else {
+        navbar.classList.add('py-3');
+        navbar.classList.remove('py-2', 'shadow-md');
+        backToTop.classList.add('opacity-0', 'invisible');
+        backToTop.classList.remove('opacity-100', 'visible');
+      }
+    });
+    
+    // 移动端菜单切换
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // 返回顶部
+    document.getElementById('back-to-top').addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // FAQ切换
+    document.querySelectorAll('.faq-toggle').forEach(toggle => {
+      toggle.addEventListener('click', function() {
+        const content = this.nextElementSibling;
+        const icon = this.querySelector('i');
+        
+        content.classList.toggle('hidden');
+        icon.classList.toggle('fa-plus');
+        icon.classList.toggle('fa-minus');
+        icon.classList.toggle('rotate-45');
+      });
+    });
+    
+    // 计数器动画
+    function animateCounters() {
+      const counters = document.querySelectorAll('.counter');
+      const speed = 200;
+      
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / speed;
+        
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(() => animateCounters(), 1);
+        } else {
+          counter.innerText = target;
+        }
+      });
+    }
+    
+    // 监听元素是否进入视口
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    const counterSection = document.querySelector('.counter').parentElement.parentElement.parentElement;
+    observer.observe(counterSection);
+    
+    // 表单提交
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // 这里可以添加表单验证和提交逻辑
+      alert('感谢您的留言！我们会尽快回复您。');
+      this.reset();
+    });
+    
+    
+  </script>
+</body>
+</html>
